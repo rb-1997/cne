@@ -13,7 +13,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🍁 CNE日常 - 紅葉限定版</title>
+    <title>🎄 CNE日常 - 聖誕限定版</title>
 
     <!-- 網站 Favicon 及 手機桌面新增捷徑專屬 Icon -->
     <link rel="icon" type="image/png" href="https://rb-1997.github.io/cne/cne_daily180.png">
@@ -110,7 +110,7 @@
         }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
         .animate-pulse-fast { animation: pulse 0.8s infinite; }
-        /* ===== 紅葉 Memo 紙 tiles：橫線紙 + washi 膠紙 + 微斜 ===== */
+        /* ===== 聖誕 Memo 紙 tiles：橫線紙 + washi 膠紙 + 微斜 ===== */
         .meta-card {
             height: 100%;
             background:
@@ -157,46 +157,46 @@
             .meta-card { padding: 1.1rem; padding-top: 1.25rem; border-radius: 0.5rem; }
             .meta-card::before { width: 74px; height: 22px; }
         }
-        /* ===== 紅葉限定：飄落楓葉 + 葉影微光 + 搖曳 ===== */
-        @keyframes ml-float {
+        /* ===== 聖誕限定：飄落雪花 + 雪影微光 + 搖曳 ===== */
+        @keyframes xm-float {
             0%, 100% { transform: translateY(0) rotate(-6deg); }
             50% { transform: translateY(-9px) rotate(6deg); }
         }
-        @keyframes ml-drift {
+        @keyframes xm-drift {
             0% { transform: translateX(-15%) translateY(0); opacity: 0; }
             10% { opacity: 1; }
             50% { transform: translateX(45vw) translateY(-14px); opacity: 1; }
             90% { opacity: 1; }
             100% { transform: translateX(105vw) translateY(6px); opacity: 0; }
         }
-        @keyframes ml-glow {
+        @keyframes xm-glow {
             0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(220,38,38,0.55)); }
             45% { opacity: 0.82; filter: drop-shadow(0 0 2px rgba(220,38,38,0.25)); }
             55% { opacity: 0.95; filter: drop-shadow(0 0 8px rgba(220,38,38,0.65)); }
         }
-        @keyframes ml-sway {
+        @keyframes xm-sway {
             0%, 100% { transform: rotate(-8deg); }
             50% { transform: rotate(8deg); }
         }
-        .ml-leaf { animation: ml-drift 11s linear infinite; }
-        .ml-leaf-2 { animation: ml-drift 16s linear infinite; animation-delay: -7s; }
-        .ml-float { animation: ml-float 3.6s ease-in-out infinite; display: inline-block; }
-        .ml-glow { animation: ml-glow 2.8s ease-in-out infinite; display: inline-block; }
-        .ml-sway { animation: ml-sway 2.4s ease-in-out infinite; display: inline-block; transform-origin: 50% 80%; }
+        .xm-flake { animation: xm-drift 11s linear infinite; }
+        .xm-flake-2 { animation: xm-drift 16s linear infinite; animation-delay: -7s; }
+        .xm-float { animation: xm-float 3.6s ease-in-out infinite; display: inline-block; }
+        .xm-glow { animation: xm-glow 2.8s ease-in-out infinite; display: inline-block; }
+        .xm-sway { animation: xm-sway 2.4s ease-in-out infinite; display: inline-block; transform-origin: 50% 80%; }
         @media (prefers-reduced-motion: reduce) {
-            .ml-leaf, .ml-leaf-2, .ml-float, .ml-glow, .ml-sway { animation: none; }
+            .xm-flake, .xm-flake-2, .xm-float, .xm-glow, .xm-sway { animation: none; }
         }
-        /* ===== 紅葉限定：全版飄落楓葉（純裝飾，唔阻撳掣） ===== */
-        .ml-fall-wrap { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
-        .ml-fall { position: absolute; top: -48px; animation: ml-fall linear infinite; will-change: transform; }
-        @keyframes ml-fall {
+        /* ===== 聖誕限定：全版飄落雪花（純裝飾，唔阻撳掣） ===== */
+        .xm-snow-wrap { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+        .xm-snow { position: absolute; top: -48px; animation: xm-snow linear infinite; will-change: transform; }
+        @keyframes xm-snow {
             0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
             8% { opacity: 0.75; }
             50% { transform: translate3d(24px, 50vh, 0) rotate(180deg); }
             92% { opacity: 0.75; }
             100% { transform: translate3d(-16px, 108vh, 0) rotate(340deg); opacity: 0; }
         }
-        @media (prefers-reduced-motion: reduce) { .ml-fall-wrap { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .xm-snow-wrap { display: none; } }
         .meta-icon {
             width: 2.4rem; height: 2.4rem;
             border-radius: 0.85rem;
@@ -546,21 +546,25 @@
     }
     </style>
 </head>
-<body class="bg-[#FFF1E0] text-slate-900 min-h-screen flex flex-col selection:bg-red-100 selection:text-red-900">
-    <!-- 紅葉限定：飄落楓葉 -->
-    <div class="ml-fall-wrap" aria-hidden="true">
-        <span class="ml-fall" style="left:3%;font-size:20px;animation-duration:16s;animation-delay:-2s">🍁</span>
-        <span class="ml-fall" style="left:12%;font-size:15px;animation-duration:21s;animation-delay:-9s">🍂</span>
-        <span class="ml-fall" style="left:24%;font-size:23px;animation-duration:14s;animation-delay:-5s">🍁</span>
-        <span class="ml-fall" style="left:38%;font-size:16px;animation-duration:19s;animation-delay:-13s">🍂</span>
-        <span class="ml-fall" style="left:55%;font-size:21px;animation-duration:15s;animation-delay:-7s">🍁</span>
-        <span class="ml-fall" style="left:68%;font-size:14px;animation-duration:22s;animation-delay:-16s">🍂</span>
-        <span class="ml-fall" style="left:81%;font-size:22px;animation-duration:17s;animation-delay:-4s">🍁</span>
-        <span class="ml-fall" style="left:93%;font-size:16px;animation-duration:20s;animation-delay:-11s">🍂</span>
+<body class="bg-[#EAF2FA] text-slate-900 min-h-screen flex flex-col selection:bg-red-100 selection:text-red-900">
+    <!-- 聖誕限定：飄雪 -->
+    <div class="xm-snow-wrap" aria-hidden="true">
+        <span class="xm-snow" style="left:3%;font-size:20px;animation-duration:16s;animation-delay:-2s">❄️</span>
+        <span class="xm-snow" style="left:9%;font-size:14px;animation-duration:19s;animation-delay:-6s">❄️</span>
+        <span class="xm-snow" style="left:12%;font-size:15px;animation-duration:21s;animation-delay:-9s">❄️</span>
+        <span class="xm-snow" style="left:24%;font-size:23px;animation-duration:14s;animation-delay:-5s">🎄</span>
+        <span class="xm-snow" style="left:31%;font-size:16px;animation-duration:18s;animation-delay:-12s">❄️</span>
+        <span class="xm-snow" style="left:38%;font-size:16px;animation-duration:19s;animation-delay:-13s">❄️</span>
+        <span class="xm-snow" style="left:47%;font-size:15px;animation-duration:22s;animation-delay:-8s">🔔</span>
+        <span class="xm-snow" style="left:55%;font-size:21px;animation-duration:15s;animation-delay:-7s">❄️</span>
+        <span class="xm-snow" style="left:63%;font-size:14px;animation-duration:20s;animation-delay:-15s">❄️</span>
+        <span class="xm-snow" style="left:68%;font-size:14px;animation-duration:22s;animation-delay:-16s">⛄</span>
+        <span class="xm-snow" style="left:81%;font-size:22px;animation-duration:17s;animation-delay:-4s">❄️</span>
+        <span class="xm-snow" style="left:93%;font-size:16px;animation-duration:20s;animation-delay:-11s">🎁</span>
     </div>
 
     <!-- Header -->
-    <header class="bg-gradient-to-b from-[#FFE7CC] to-[#FFFBF2] border-b border-[#FBD38D] sticky top-0 z-30 shadow-[0_2px_12px_rgba(185,28,28,0.10)]">
+    <header class="bg-gradient-to-b from-[#FDE8E8] to-[#FFFBF2] border-b border-[#FECACA] sticky top-0 z-30 shadow-[0_2px_12px_rgba(185,28,28,0.10)]">
         <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3 cursor-pointer select-none" onclick="switchView('home')">
                 <img src="https://rb-1997.github.io/cne/cne_daily180.png" alt="CNE日常 Logo" class="w-10 h-10 rounded-xl object-contain shadow-md shadow-red-200/60">
@@ -571,8 +575,8 @@
             </div>
             
             <div class="flex items-center space-x-2">
-                <span class="inline-flex items-center gap-1.5 bg-[#2B1A0E] text-amber-300 pl-2 pr-2 sm:pl-2.5 sm:pr-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold shadow-sm whitespace-nowrap shrink-0">
-                    <span class="ml-glow text-sm">🍁</span>紅葉限定版
+                <span class="inline-flex items-center gap-1.5 bg-[#14532D] text-amber-300 pl-2 pr-2 sm:pl-2.5 sm:pr-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold shadow-sm whitespace-nowrap shrink-0">
+                    <span class="xm-glow text-sm">🎄</span>聖誕限定版
                 </span>
                 <button id="back-home-btn" onclick="switchView('home')" class="hidden flex items-center space-x-1.5 text-sm bg-white/85 hover:bg-white text-[#B91C1C] px-3.5 py-1.5 rounded-xl transition-all font-bold border border-red-200/80 active:scale-95 shadow-sm whitespace-nowrap shrink-0">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -588,13 +592,13 @@
         <!-- ================= PAGE 1: HOME DASHBOARD (10-CARD GRID BALANCED LAYOUT) ================= -->
                 <!-- ================= PAGE 1: HOME DASHBOARD (META-STYLE UNIFORM 11-CARD GRID) ================= -->
         <section id="view-home" class="view-panel active space-y-4 md:space-y-5">
-            <!-- Banner: 紅葉限定 -->
-            <div class="bg-gradient-to-br from-[#FFE7CC] via-[#FFF4E5] to-[#FFE0B8] border border-[#FBD38D] rounded-3xl p-4 md:p-6 shadow-[0_2px_14px_rgba(185,28,28,0.10)] relative overflow-hidden">
-                <span class="ml-leaf absolute top-3 left-0 text-xl pointer-events-none" aria-hidden="true">🍂</span>
-                <span class="ml-leaf-2 absolute top-10 left-0 text-sm pointer-events-none" aria-hidden="true">🍂</span>
-                <span class="ml-float absolute top-2 right-3 text-2xl pointer-events-none" aria-hidden="true">🍁</span>
-                <span class="ml-float absolute bottom-2 right-16 text-lg pointer-events-none" style="animation-delay:-1.8s" aria-hidden="true">🌰</span>
-                <span class="ml-float absolute bottom-3 left-3 text-lg pointer-events-none hidden md:inline-block" style="animation-delay:-0.9s" aria-hidden="true">🍂</span>
+            <!-- Banner: 聖誕限定 -->
+            <div class="bg-gradient-to-br from-[#FEE2E2] via-[#FFFBF2] to-[#D1FAE5] border border-[#FCA5A5] rounded-3xl p-4 md:p-6 shadow-[0_2px_14px_rgba(185,28,28,0.10)] relative overflow-hidden">
+                <span class="xm-flake absolute top-3 left-0 text-xl pointer-events-none" aria-hidden="true">❄️</span>
+                <span class="xm-flake-2 absolute top-10 left-0 text-sm pointer-events-none" aria-hidden="true">❄️</span>
+                <span class="xm-float absolute top-2 right-3 text-2xl pointer-events-none" aria-hidden="true">🎄</span>
+                <span class="xm-float absolute bottom-2 right-16 text-lg pointer-events-none" style="animation-delay:-1.8s" aria-hidden="true">🎁</span>
+                <span class="xm-float absolute bottom-3 left-3 text-lg pointer-events-none hidden md:inline-block" style="animation-delay:-0.9s" aria-hidden="true">❄️</span>
                 <div class="relative z-10 space-y-2 md:space-y-2.5">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <span class="inline-flex items-center gap-1.5 bg-white/80 border border-red-200/80 px-3 py-1 rounded-full text-[11px] md:text-xs font-bold text-[#B91C1C] shadow-sm">
@@ -613,8 +617,8 @@
                         </div>
                     </div>
 
-                    <h2 class="text-xl md:text-2xl font-black tracking-wide text-amber-950">🍁 歡迎來到 CNE日常 <span class="ml-sway">🍂</span></h2>
-                    <p class="text-sm md:text-base font-extrabold text-[#B91C1C]">紅葉紛飛，秋意正濃！紅葉期間限定營業中 🍂</p>
+                    <h2 class="text-xl md:text-2xl font-black tracking-wide text-amber-950">🎄 歡迎來到 CNE日常 <span class="xm-sway">🎅</span></h2>
+                    <p class="text-sm md:text-base font-extrabold text-[#B91C1C]">聖誕快樂，普天同慶！聖誕期間限定營業中 🎄</p>
 
                     <div>
                         <div class="bg-white/75 border border-red-200/70 rounded-2xl px-3.5 py-2 font-extrabold text-xs md:text-sm inline-flex items-center gap-2 shadow-sm flex-wrap">
@@ -624,9 +628,9 @@
                         </div>
                     </div>
 
-                    <p class="hidden md:block text-red-900/70 text-sm max-w-xl leading-relaxed font-medium">專為日常護理工作設計之快捷小工具平台，點擊圖示進入各項專屬功能。連賞楓嘅人都話好用 🍁</p>
+                    <p class="hidden md:block text-red-900/70 text-sm max-w-xl leading-relaxed font-medium">專為日常護理工作設計之快捷小工具平台，點擊圖示進入各項專屬功能。連聖誕老人都話好用 🎄</p>
                 </div>
-                <i data-lucide="leaf" class="absolute -right-4 -bottom-6 w-32 h-32 md:w-40 md:h-40 text-red-900/10 pointer-events-none"></i>
+                <i data-lucide="tree-pine" class="absolute -right-4 -bottom-6 w-32 h-32 md:w-40 md:h-40 text-green-900/10 pointer-events-none"></i>
             </div>
 
             <!-- Uniform Meta 10-Card Grid (all tiles identical style) -->
@@ -874,8 +878,8 @@
                                 <span class="meta-tag">即時班次</span>
                             </div>
                             <div>
-                                <h4 class="meta-title">CNE交通資訊 🍁</h4>
-                                <p class="meta-desc">巴士小巴港鐵睇晒！撳定位班次即現，撳心收藏，返工唔使跑住追車啦！🍂🍂</p>
+                                <h4 class="meta-title">CNE交通資訊 🎄</h4>
+                                <p class="meta-desc">巴士小巴港鐵睇晒！撳定位班次即現，撳心收藏，返工唔使跑住追車啦！❄️❄️</p>
                             </div>
                         </div>
                         <div class="meta-foot">
@@ -888,7 +892,7 @@
             </div>
 
             <div class="text-center pt-1 pb-1">
-                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.36</span>
+                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.37</span>
             </div>
         </section>
 
@@ -1018,7 +1022,7 @@
                             <div class="p-3 bg-red-700 text-white rounded-2xl shadow-sm">
                                 <i data-lucide="users-round" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="font-extrabold text-slate-900 text-xl">多人行水大作戰 🍁</h3>
+                            <h3 class="font-extrabold text-slate-900 text-xl">多人行水大作戰 🎄</h3>
                         </div>
                         <p class="text-sm md:text-base text-slate-600 font-medium">成隊人一齊編排：一水一飯／水飯水／一飯，全程保持當值人數，休息全員平均攤分。</p>
                         <p class="mt-4 font-extrabold text-red-800 flex items-center gap-1.5">進入計算 <i data-lucide="chevron-right" class="w-4 h-4"></i></p>
@@ -1215,7 +1219,7 @@
                 <div class="flex items-center justify-between border-b-2 border-red-100 pb-4">
                     <h3 class="font-extrabold text-slate-900 text-xl flex items-center gap-2">
                         <i data-lucide="users-round" class="w-6 h-6 text-red-700"></i>
-                        多人行水大作戰 🍁
+                        多人行水大作戰 🎄
                     </h3>
                     <button onclick="resetMultiRoster()" class="text-sm font-bold text-slate-600 hover:text-red-600 flex items-center gap-1.5 bg-slate-100 hover:bg-red-50 px-3.5 py-2 rounded-xl border border-slate-300 transition-colors">
                         <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
