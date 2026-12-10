@@ -892,7 +892,7 @@
             </div>
 
             <div class="text-center pt-1 pb-1">
-                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.39</span>
+                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.40</span>
             </div>
         </section>
 
@@ -1836,7 +1836,7 @@
                             <input type="text" id="ghost-witness-name" placeholder="例: 經理" class="w-full p-3 border-2 border-slate-300 rounded-xl font-bold bg-white">
                         </div>
                         <div>
-                            <label class="block font-extrabold text-slate-800 mb-1">➕ 額外鬼腳數:</label>
+                            <label class="block font-extrabold text-slate-800 mb-1">➕ 額外鬼腳數（加喺底部腳位）:</label>
                             <input type="number" id="ghost-witness-count" value="0" min="0" class="w-full p-3 border-2 border-slate-300 rounded-xl font-bold bg-white">
                         </div>
                     </div>
@@ -5369,21 +5369,44 @@
             drawGhostStaticMap(ghostCanvas, ctx);
         }
 
+        // 橋位衝突檢查：同欄或隔籬欄 20px 內唔可以有另一條橋
+        function ghostBridgeConflict(col, y) {
+            return ghostBridges.some(b => {
+                let yDist = Math.abs(b.y - y);
+                return (b.col === col || b.col === col - 1 || b.col === col + 1) && yDist < 20;
+            });
+        }
+
         function generateGhostBridgesSafely() {
             ghostBridges = [];
             const baseCount = Math.floor(Math.random() * 21) + 30;
             const witnessCount = parseInt(document.getElementById('ghost-witness-count').value, 10) || 0;
-            const totalBridges = baseCount + witnessCount;
+            // 底部「位腳」範圍預留俾額外鬼腳，基本橋只生喺上半部，唔會霸佔腳位
+            const footTop = ghostHeight - 150;
+            const footBottom = ghostHeight - 30;
             let safeLoop = 0;
-            while (ghostBridges.length < totalBridges && safeLoop < 1000) {
+            while (ghostBridges.length < baseCount && safeLoop < 5000) {
+                safeLoop++;
+                let col = Math.floor(Math.random() * (ghostParticipants.length - 1));
+                let y = Math.floor(Math.random() * (footTop - 30)) + 15;
+                if (!ghostBridgeConflict(col, y)) ghostBridges.push({ col, y });
+            }
+            // 額外鬼腳：指定數目，務必加喺底部「位腳」範圍（y = 高度 -150 至 -30），唔散佈全圖
+            let extraAdded = 0;
+            safeLoop = 0;
+            while (extraAdded < witnessCount && safeLoop < 5000) {
+                safeLoop++;
+                let col = Math.floor(Math.random() * (ghostParticipants.length - 1));
+                let y = Math.floor(Math.random() * (footBottom - footTop)) + footTop;
+                if (!ghostBridgeConflict(col, y)) { ghostBridges.push({ col, y }); extraAdded++; }
+            }
+            // 腳位塞唔晒先向上擴大範圍，補返指定數目為止
+            safeLoop = 0;
+            while (extraAdded < witnessCount && safeLoop < 5000) {
                 safeLoop++;
                 let col = Math.floor(Math.random() * (ghostParticipants.length - 1));
                 let y = Math.floor(Math.random() * (ghostHeight - 30)) + 15;
-                let conflict = ghostBridges.some(b => {
-                    let yDist = Math.abs(b.y - y);
-                    return (b.col === col || b.col === col - 1 || b.col === col + 1) && yDist < 20;
-                });
-                if (!conflict) ghostBridges.push({ col, y });
+                if (!ghostBridgeConflict(col, y)) { ghostBridges.push({ col, y }); extraAdded++; }
             }
             ghostBridges.sort((a, b) => a.y - b.y);
         }
@@ -5533,7 +5556,7 @@
                 drawGhostMysteryBox(ctx, ghostCanvas, endX, finalRes, color);
                 if (finalRes === "🏆") foundWinners.push(ghostParticipants[i]);
                 if (foundWinners.length >= totalWinnersNeeded) break;
-                await new Promise(r => setTimeout(r, 200));
+                await new Promise(r => setTimeout(r, 350));
             }
             showAllGhostWinners(foundWinners);
         }
@@ -5569,13 +5592,14 @@
 
                 let idx = 0;
                 let currPos = {...path[0]};
-                const speed = 4;
+                const speed = 3;
                 ctx.lineWidth = 7;
                 ctx.lineCap = "round";
                 ctx.lineJoin = "round";
                 ctx.strokeStyle = color;
+                // multiply 混色：黃色線疊藍色線會變綠（畫畫咁混色）
                 ctx.globalCompositeOperation = 'multiply';
-                ctx.globalAlpha = 0.75;
+                ctx.globalAlpha = 0.85;
 
                 function step() {
                     if (idx >= path.length - 1) {
@@ -5591,14 +5615,18 @@
                         ctx.beginPath(); ctx.moveTo(currPos.x, currPos.y); ctx.lineTo(target.x, target.y); ctx.stroke();
                         currPos = {...target};
                         idx++;
+                        // 行到橋位轉彎停一停，製造緊張感
+                        let isBridgeTurn = idx > 0 && idx < path.length - 1;
+                        if (isBridgeTurn) { setTimeout(() => requestAnimationFrame(step), 180); }
+                        else { requestAnimationFrame(step); }
                     } else {
                         let ratio = speed / dist;
                         let nx = currPos.x + dx * ratio;
                         let ny = currPos.y + dy * ratio;
                         ctx.beginPath(); ctx.moveTo(currPos.x, currPos.y); ctx.lineTo(nx, ny); ctx.stroke();
-                        currPos = {...target};
+                        currPos = {x: nx, y: ny};
+                        requestAnimationFrame(step);
                     }
-                    requestAnimationFrame(step);
                 }
                 step();
             });
