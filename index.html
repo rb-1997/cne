@@ -892,7 +892,7 @@
             </div>
 
             <div class="text-center pt-1 pb-1">
-                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.37</span>
+                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.38</span>
             </div>
         </section>
 
@@ -946,6 +946,30 @@
                 <p>留言及暱稱會公開顯示，請勿透露個人資料（電話、地址、證件號碼等）。</p>
                 <p>請勿發表誹謗、侮辱、人身攻擊或侵犯他人私隱的內容；請勿發表違反香港法例（包括《香港國安法》）的內容。</p>
                 <p>站長保留審核、隱藏或刪除留言的權利；違規留言會被刪除，恕不另行通知。</p>
+            </div>
+
+            <div class="bg-white/80 border border-red-200/80 rounded-2xl px-4 py-3">
+                <button id="report-toggle-btn" onclick="toggleReportForm()" class="flex items-center gap-1.5 text-sm bg-white/85 hover:bg-white text-[#B91C1C] px-4 py-2 rounded-xl transition-all font-bold border border-red-200/80 active:scale-95 shadow-sm">
+                    <span>🚩 舉報留言</span>
+                </button>
+                <div id="report-form" class="hidden mt-3 space-y-3">
+                    <p class="text-xs text-red-900/80 leading-relaxed">見到違規留言？填寫以下資料提交，站長會收到電郵通知並跟進。舉報內容唔會公開顯示。</p>
+                    <div>
+                        <label for="report-target" class="block text-xs font-extrabold text-amber-950 mb-1">被舉報留言（日期／暱稱／內容摘錄）</label>
+                        <textarea id="report-target" rows="3" maxlength="500" class="w-full border border-red-200/80 rounded-xl px-3 py-2 text-sm bg-white" placeholder="例如：12月10日 Anonymous「……」"></textarea>
+                    </div>
+                    <div>
+                        <label for="report-reason" class="block text-xs font-extrabold text-amber-950 mb-1">舉報原因</label>
+                        <textarea id="report-reason" rows="3" maxlength="1000" class="w-full border border-red-200/80 rounded-xl px-3 py-2 text-sm bg-white" placeholder="例如：涉及人身攻擊／影射特定人士"></textarea>
+                    </div>
+                    <div>
+                        <label for="report-contact" class="block text-xs font-extrabold text-amber-950 mb-1">你的聯絡方法（選填）</label>
+                        <input id="report-contact" type="text" maxlength="200" class="w-full border border-red-200/80 rounded-xl px-3 py-2 text-sm bg-white" placeholder="電郵或電話，方便站長跟進時聯絡">
+                    </div>
+                    <input id="report-website" type="text" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <button id="report-submit-btn" onclick="submitReport()" class="text-sm bg-[#B91C1C] hover:bg-[#991B1B] text-white px-5 py-2 rounded-xl transition-all font-bold active:scale-95 shadow-sm disabled:opacity-50">提交舉報</button>
+                    <p id="report-status" class="text-xs font-bold text-red-900/80"></p>
+                </div>
             </div>
 
             <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden min-h-[720px]">
@@ -2894,6 +2918,49 @@
             const frame = document.getElementById('waline-board-frame');
             if (frame && !frame.getAttribute('src')) {
                 frame.src = frame.dataset.src;
+            }
+        }
+
+        // 舉報留言表格：提交去站長自設接收端，經電郵通知站長；站長電郵唔會喺頁面公開
+        function toggleReportForm() {
+            const f = document.getElementById('report-form');
+            if (f) f.classList.toggle('hidden');
+        }
+
+        async function submitReport() {
+            const targetEl = document.getElementById('report-target');
+            const reasonEl = document.getElementById('report-reason');
+            const contactEl = document.getElementById('report-contact');
+            const status = document.getElementById('report-status');
+            const btn = document.getElementById('report-submit-btn');
+            const target = targetEl.value.trim();
+            const reason = reasonEl.value.trim();
+            if (!target || !reason) {
+                status.textContent = '請填寫被舉報留言同舉報原因。';
+                return;
+            }
+            btn.disabled = true;
+            status.textContent = '提交中…';
+            try {
+                const res = await fetch('https://cne-report-endpoint.vercel.app/api/report', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        target: target,
+                        reason: reason,
+                        contact: contactEl.value.trim(),
+                        website: document.getElementById('report-website').value
+                    })
+                });
+                if (!res.ok) throw new Error('bad status');
+                status.textContent = '✅ 舉報已提交，站長會跟進。多謝你維護留言板。';
+                targetEl.value = '';
+                reasonEl.value = '';
+                contactEl.value = '';
+            } catch (e) {
+                status.textContent = '❌ 提交失敗，請稍後再試。';
+            } finally {
+                btn.disabled = false;
             }
         }
 
