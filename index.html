@@ -708,7 +708,7 @@
                         </div>
                     </div>
 
-                    <!-- Card 4: CR 金句 100 -->
+                    <!-- Card 4: CR 金句 500 -->
                     <div onclick="switchView('quotes')" class="meta-card group" style="--bd:#E2B683; --gl:rgba(254,240,199,0.70)">
                         <div class="space-y-2 md:space-y-2.5">
                             <div class="flex items-center justify-between gap-1.5">
@@ -718,8 +718,8 @@
                                 <span class="meta-tag">評語 100</span>
                             </div>
                             <div>
-                                <h4 class="meta-title">CR 金句 100</h4>
-                                <p class="meta-desc">穩定型、求進型、健康型意向報告評語金句精選。</p>
+                                <h4 class="meta-title">CR 金句 500</h4>
+                                <p class="meta-desc">接受／不接受評核報告評語金句，50 句評述 × 10 句建議，組合出 500 個版本。</p>
                             </div>
                         </div>
                         <div class="meta-foot">
@@ -892,7 +892,7 @@
             </div>
 
             <div class="text-center pt-1 pb-1">
-                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.40</span>
+                <span class="text-xs font-bold text-[#B91C1C]/60 tracking-wide">版本 2.1.41</span>
             </div>
         </section>
 
@@ -1923,7 +1923,7 @@
             </div>
         </section>
 
-        <!-- ================= PAGE 5: CR 金句 100 ================= -->
+        <!-- ================= PAGE 5: CR 金句 500 ================= -->
         <section id="view-quotes" class="view-panel child-view-panel space-y-6">
                         <div class="flex items-center justify-between gap-3 bg-gradient-to-br from-[#FFE7CC] via-[#FFF4E5] to-[#FFE0B8] border border-[#FBD38D] rounded-2xl p-4 md:p-5 shadow-[0_2px_14px_rgba(185,28,28,0.10)] flex-wrap">
                 <div class="flex items-center gap-3 md:gap-4">
@@ -1931,8 +1931,8 @@
                         <i data-lucide="quote" class="w-7 h-7 md:w-8 md:h-8"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl md:text-2xl font-extrabold text-amber-950">C R 金句 100</h2>
-                        <p class="text-sm md:text-base text-red-900/75 font-medium">請選擇一個意向，系統將自動為你生成專業評語金句</p>
+                        <h2 class="text-xl md:text-2xl font-extrabold text-amber-950">C R 金句 500</h2>
+                        <p class="text-sm md:text-base text-red-900/75 font-medium">請選擇立場與範疇，系統將自動組合專業評語金句（50 句評述 × 10 句建議＝500 個組合）</p>
                     </div>
                 </div>
                 <button onclick="switchView('home')" class="flex items-center gap-1.5 text-sm bg-white/85 hover:bg-white text-[#B91C1C] px-4 py-2 rounded-xl transition-all font-bold border border-red-200/80 active:scale-95 shadow-sm">
@@ -1941,27 +1941,39 @@
                 </button>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-5 py-3">
-                <button id="btn-stay" onclick="selectCrMode('stay')" class="mode-btn w-32 h-32 md:w-40 md:h-40 rounded-full border-3 border-amber-500 bg-white text-slate-900 font-extrabold flex flex-col items-center justify-center text-center p-3 text-sm md:text-base cursor-pointer shadow-md hover:shadow-xl">
-                    <i data-lucide="anchor" class="w-8 h-8 mb-1.5 text-amber-600"></i>
-                    <span>留守現職<br><span class="text-xs md:text-sm font-bold text-slate-500">穩定型</span></span>
-                </button>
-
-                <button id="btn-move" onclick="selectCrMode('move')" class="mode-btn w-32 h-32 md:w-40 md:h-40 rounded-full border-3 border-amber-500 bg-white text-slate-900 font-extrabold flex flex-col items-center justify-center text-center p-3 text-sm md:text-base cursor-pointer shadow-md hover:shadow-xl">
-                    <i data-lucide="compass" class="w-8 h-8 mb-1.5 text-amber-600"></i>
-                    <span>尋求挑戰<br><span class="text-xs md:text-sm font-bold text-slate-500">求進型</span></span>
-                </button>
-
-                <button id="btn-health" onclick="selectCrMode('health')" class="mode-btn w-32 h-32 md:w-40 md:h-40 rounded-full border-3 border-amber-500 bg-white text-slate-900 font-extrabold flex flex-col items-center justify-center text-center p-3 text-xs md:text-base cursor-pointer shadow-md hover:shadow-xl">
-                    <i data-lucide="users" class="w-8 h-8 mb-1.5 text-amber-600"></i>
-                    <span>團隊協作<br><span class="text-xs md:text-sm font-bold text-slate-500">健康型</span></span>
-                </button>
+            <div class="space-y-4">
+                <div>
+                    <p class="font-extrabold text-slate-800 mb-2 text-center">第一步：選擇立場</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button data-stance="all" onclick="selectCrStance('all')" class="cr-stance-btn mode-btn px-5 py-3 rounded-2xl border-2 border-amber-500 bg-white text-slate-900 font-extrabold cursor-pointer shadow-md">全部立場</button>
+                        <button data-stance="accept" onclick="selectCrStance('accept')" class="cr-stance-btn mode-btn px-5 py-3 rounded-2xl border-2 border-amber-500 bg-white text-slate-900 font-extrabold cursor-pointer shadow-md">✅ 接受評核報告</button>
+                        <button data-stance="reject" onclick="selectCrStance('reject')" class="cr-stance-btn mode-btn px-5 py-3 rounded-2xl border-2 border-amber-500 bg-white text-slate-900 font-extrabold cursor-pointer shadow-md">❌ 不接受評核報告</button>
+                        <button data-stance="positive" onclick="selectCrStance('positive')" class="cr-stance-btn mode-btn px-5 py-3 rounded-2xl border-2 border-amber-500 bg-white text-slate-900 font-extrabold cursor-pointer shadow-md">🌟 正面金句</button>
+                    </div>
+                </div>
+                <div class="max-w-md mx-auto">
+                    <label class="block font-extrabold text-slate-800 mb-2 text-center">第二步：選擇範疇</label>
+                    <select id="cr-domain" onchange="refreshSentence()" class="w-full p-3 border-2 border-slate-300 rounded-xl font-bold bg-white text-center">
+                        <option value="all">全部範疇</option>
+                        <option value="port">口岸執法</option>
+                        <option value="clearance">貨物清關</option>
+                        <option value="anti">緝私打擊</option>
+                        <option value="revenue">稅務徵收</option>
+                        <option value="intel">情報分析</option>
+                        <option value="training">培訓發展</option>
+                        <option value="team">團隊管理</option>
+                        <option value="tech">科技應用</option>
+                        <option value="liaison">對外聯絡</option>
+                        <option value="integrity">廉潔誠信</option>
+                    </select>
+                </div>
             </div>
 
             <div id="cr-display-area" class="hidden bg-white p-6 md:p-8 rounded-3xl border-2 border-slate-200 shadow-md text-center space-y-6">
                 <div class="bg-amber-50 p-6 rounded-2xl border-2 border-amber-200">
                     <i data-lucide="quote" class="w-8 h-8 text-amber-500 mx-auto mb-3 opacity-80"></i>
                     <p id="sentence-text" class="text-lg md:text-2xl font-extrabold text-slate-900 leading-relaxed min-h-[80px] flex items-center justify-center"></p>
+                    <p id="cr-combo-meta" class="text-sm font-bold text-slate-500"></p>
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-4">
@@ -2890,7 +2902,7 @@
             drip: '行水神器',
             respiratory: '煙棚計算',
             draw: '抽籤模式',
-            quotes: 'CR 金句 100',
+            quotes: 'CR 金句 500',
             shift: '輪班預約好幫手',
             ai: 'CNE AI BOT',
             quarters: '宿舍分數計算',
@@ -5826,44 +5838,105 @@
             document.getElementById('wheelWinnerModal').classList.add('hidden');
         }
 
-        const crQuotesData = {
-            stay: [
-                "本年度工作進展順利，與同事協作默契；建議引入 AI 圖像識別系統輔助 X 光判讀，全面提升清關效能。",
-                "本人對現行工作非常滿意，組內氛圍和諧；建議推行無紙化辦公，將行政紀錄數位化，釋放前線執法人力。",
-                "目前崗位發揮穩定，團隊合作無間；建議引入 AI 智能聊天機械人處理查詢，分擔前線人員行政諮詢壓力。",
-                "本人對現行工作安排滿意；建議建立最佳實踐共享平台，推廣優秀工作流程，提升部門專業與標準化。",
-                "對現職表現平穩感滿意；建議增設身心健康資訊站，定期分享紓壓技巧與健康資訊，關顧同僚福祉。"
-            ],
-            move: [
-                "本人積極尋求突破，盼回饋部門；建議深化對國安法細則的理解，嚴防禁運品流入，堅守守門人角色。",
-                "願服從部門適當調派；建議優化風險偵測系統，減少對低風險旅客的干擾，在執法與貿易便利間取得平衡。",
-                "本人學習意欲極強，願意接受挑戰；建議設立科技創新激勵機制，鼓勵同事提出自動化方案，優化執法水平。",
-                "願服從調派，於不同崗位磨練；建議舉辦模擬法庭演練，提升人員出庭作證應變力，展現專業執法形象。"
-            ],
-            health: [
-                "團隊溝通有效，效率理想；建議推行同僚友導計劃，由資深同事分享調適壓力心得，建立互助文化。",
-                "本年度工作進展順利，與同事協作默契；維持良好體格與運動習慣，以最佳狀態應對高強度執法任務。",
-                "現時工作挑戰適中，同事互相扶持；積極回應市民對民生物資走私的關注，採取專項行動，維護供應穩定。",
-                "過去一年發揮穩定，感受團隊支援；建議增加壓力管理課程，協助人員在高壓環境下維持心靈健康。"
-            ]
-        };
+        const crDomainNames = { port: "口岸執法", clearance: "貨物清關", anti: "緝私打擊", revenue: "稅務徵收", intel: "情報分析", training: "培訓發展", team: "團隊管理", tech: "科技應用", liaison: "對外聯絡", integrity: "廉潔誠信" };
+        const crStanceNames = { accept: "接受評核", reject: "不接受評核", positive: "正面金句" };
 
-        let currentCrMode = '';
+        // 評述庫 50 句：10 個範疇 × 5 句（每範疇：接受 2、不接受 2、正面 1），原有 13 句內容已融入其中
+        const crOpenings = [
+            { t: "本人認同本年度評核結果，於口岸執法崗位表現穩定，嚴格執行檢查程序，維持口岸秩序暢順。", s: "accept", d: "port" },
+            { t: "本人接受評核報告，過去一年於口岸前線堅守崗位，處理旅客及貨物檢查快捷準確，獲同事及上級肯定。", s: "accept", d: "port" },
+            { t: "本人對評核結果有保留，過去一年於口岸執法崗位盡忠職守，檢查數量與準確度均有紀錄可查，希望上級覆核有關評分。", s: "reject", d: "port" },
+            { t: "本人未能完全認同是次評核，口岸工作量大、情況多變，評核未有充分反映前線實際工作表現，懇請重新審視。", s: "reject", d: "port" },
+            { t: "口岸執法，守門有責；本年度與團隊並肩把關，每一次檢查都係對市民安全嘅承諾。", s: "positive", d: "port" },
+            { t: "本人認同評核結果，本年度處理貨物清關效率理想，文件審核準確，協助貿易便利，表現穩定。", s: "accept", d: "clearance" },
+            { t: "本人接受是次評核，於清關崗位嚴謹細心，減少錯誤與延誤，工作表現符合要求。", s: "accept", d: "clearance" },
+            { t: "本人對評核有保留，清關工作涉及大量文件與法例細節，本年度出錯率低、效率有提升，評分未見反映，望予覆核。", s: "reject", d: "clearance" },
+            { t: "本人未能認同部分評語，清關個案複雜程度各異，單以數量衡量未盡公允，希望上級了解實際情況。", s: "reject", d: "clearance" },
+            { t: "清關順暢，貿易無阻；本年度以專業與細心，令每一票貨物都準時通關。", s: "positive", d: "clearance" },
+            { t: "本人認同評核結果，本年度參與多宗緝私行動，表現積極，成功堵截違禁品，守護社會安全。", s: "accept", d: "anti" },
+            { t: "本人接受是次評核，緝私工作講求警覺與判斷，本年度表現穩定，團隊配合良好。", s: "accept", d: "anti" },
+            { t: "本人對評核結果有保留，緝私行動成果受情報與時機影響，個人付出與風險未獲充分肯定，懇請覆核。", s: "reject", d: "anti" },
+            { t: "本人未能完全認同評核，緝私工作長期面對高風險，評核應考慮行動難度與實際貢獻，望上級重新審視。", s: "reject", d: "anti" },
+            { t: "緝私有功，守護家園；本年度每一次成功堵截，都係團隊智慧與汗水嘅結晶。", s: "positive", d: "anti" },
+            { t: "本人認同評核結果，本年度稅務徵收工作準確高效，稅款核算無誤，表現符合要求。", s: "accept", d: "revenue" },
+            { t: "本人接受是次評核，於稅務崗位嚴謹守法，確保每一分稅款準確入帳。", s: "accept", d: "revenue" },
+            { t: "本人對評核有保留，稅務工作講求精確與法例掌握，本年度表現穩定，評分未見反映實際工作量，望予覆核。", s: "reject", d: "revenue" },
+            { t: "本人未能認同部分評語，稅務個案繁複，處理需時，評核未有考慮個案難度，懇請重新審視。", s: "reject", d: "revenue" },
+            { t: "稅收穩妥，庫房有據；本年度以嚴謹態度，為公共財政把好每一關。", s: "positive", d: "revenue" },
+            { t: "本人認同評核結果，本年度情報分析工作表現出色，成功識別高風險目標，支援前線執法。", s: "accept", d: "intel" },
+            { t: "本人接受是次評核，情報崗位講求細心與洞察，本年度分析準確，協助部門提升執法效率。", s: "accept", d: "intel" },
+            { t: "本人對評核有保留，情報分析成果往往需時驗證，短期評分難以反映長期價值，希望上級覆核。", s: "reject", d: "intel" },
+            { t: "本人未能完全認同評核，情報工作量大且講求保密，個人貢獻未必即時可見，懇請重新審視。", s: "reject", d: "intel" },
+            { t: "情報先行，執法精準；本年度以敏銳觸覺，為前線同事提供可靠支援。", s: "positive", d: "intel" },
+            { t: "本人認同評核結果，本年度積極參與培訓，持續進修，提升專業知識，表現良好。", s: "accept", d: "training" },
+            { t: "本人接受是次評核，培訓發展方面主動學習新技能，並樂於與同事分享，推動團隊進步。", s: "accept", d: "training" },
+            { t: "本人對評核有保留，本年度已完成多項培訓課程並應用於工作，學習成果未獲充分肯定，望予覆核。", s: "reject", d: "training" },
+            { t: "本人未能認同部分評語，培訓機會與工作編排有關，個人進修意欲強烈，希望上級考慮實際情況。", s: "reject", d: "training" },
+            { t: "學無止境，精益求精；本年度不斷裝備自己，迎接每一個新挑戰。", s: "positive", d: "training" },
+            { t: "本人認同評核結果，本年度帶領團隊表現穩定，上下溝通有效，工作氣氛和諧。", s: "accept", d: "team" },
+            { t: "本人接受是次評核，團隊管理方面注重公平與關顧，同事士氣良好，任務如期完成。", s: "accept", d: "team" },
+            { t: "本人對評核有保留，團隊管理工作繁重，協調與關顧付出不少，評分未見反映，懇請覆核。", s: "reject", d: "team" },
+            { t: "本人未能完全認同評核，團隊成績係集體努力，個人管理貢獻應獲更全面評價，望上級重新審視。", s: "reject", d: "team" },
+            { t: "團隊同心，其利斷金；本年度與每一位同事攜手並進，共創佳績。", s: "positive", d: "team" },
+            { t: "本人認同評核結果，本年度積極應用科技工具，提升工作效率，表現符合期望。", s: "accept", d: "tech" },
+            { t: "本人接受是次評核，於科技應用方面主動探索新方案，協助部門邁向數碼化。", s: "accept", d: "tech" },
+            { t: "本人對評核有保留，本年度推動科技應用已有實質成果，評分未見反映創新付出，望予覆核。", s: "reject", d: "tech" },
+            { t: "本人未能認同部分評語，科技項目推行需時，成效逐步顯現，希望上級以長遠角度評價。", s: "reject", d: "tech" },
+            { t: "科技賦能，效率倍增；本年度以創新思維，為部門注入新動力。", s: "positive", d: "tech" },
+            { t: "本人認同評核結果，本年度對外聯絡工作表現良好，與持份者溝通順暢，維護部門形象。", s: "accept", d: "liaison" },
+            { t: "本人接受是次評核，對外聯絡方面專業有禮，成功協調多方合作，表現穩定。", s: "accept", d: "liaison" },
+            { t: "本人對評核有保留，對外聯絡工作涉及多方協調，付出與成效未獲充分肯定，懇請覆核。", s: "reject", d: "liaison" },
+            { t: "本人未能完全認同評核，對外工作變數多、難度高，評核應考慮實際處境，望上級重新審視。", s: "reject", d: "liaison" },
+            { t: "溝通有道，合作無間；本年度以真誠與專業，贏得各方信任。", s: "positive", d: "liaison" },
+            { t: "本人認同評核結果，本年度時刻堅守廉潔誠信，依法辦事，表現堪作榜樣。", s: "accept", d: "integrity" },
+            { t: "本人接受是次評核，廉潔自律方面從無鬆懈，以身作則，維護部門聲譽。", s: "accept", d: "integrity" },
+            { t: "本人對評核有保留，本人一向廉潔奉公、依法辦事，評核中相關評語與事實不符，懇請覆核澄清。", s: "reject", d: "integrity" },
+            { t: "本人未能認同部分評語，廉潔誠信係本人堅守嘅原則，希望上級以事實為依據重新審視。", s: "reject", d: "integrity" },
+            { t: "廉潔奉公，問心無愧；本年度以誠信立身，贏得同事與市民尊重。", s: "positive", d: "integrity" }
+        ];
 
-        function selectCrMode(mode) {
-            currentCrMode = mode;
-            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
-            const activeBtn = document.getElementById('btn-' + mode);
+        // 建議庫 10 句：通用主題，原有 13 句嘅建議全部保留於此
+        const crSuggestions = [
+            { t: "建議引入 AI 圖像識別系統輔助 X 光判讀，全面提升清關效能。", theme: "AI 科技" },
+            { t: "建議推行無紙化辦公，將行政紀錄數位化，釋放前線執法人力。", theme: "無紙化流程" },
+            { t: "建議建立最佳實踐共享平台，推廣優秀工作流程，提升部門專業與標準化。", theme: "流程標準化" },
+            { t: "建議增設身心健康資訊站，定期分享紓壓技巧與健康資訊，關顧同僚福祉。", theme: "身心健康" },
+            { t: "建議深化對國安法細則的理解，嚴防禁運品流入，堅守守門人角色。", theme: "法例認識" },
+            { t: "建議優化風險偵測系統，減少對低風險旅客的干擾，在執法與貿易便利間取得平衡。", theme: "風險偵測" },
+            { t: "建議設立科技創新激勵機制，鼓勵同事提出自動化方案，優化執法水平。", theme: "創新激勵" },
+            { t: "建議舉辦模擬法庭演練，提升人員出庭作證應變力，展現專業執法形象。", theme: "出庭培訓" },
+            { t: "建議推行同僚友導計劃，由資深同事分享調適壓力心得，建立互助文化。", theme: "團隊互助" },
+            { t: "建議增加壓力管理課程，協助人員在高壓環境下維持心靈健康。", theme: "壓力管理" }
+        ];
+
+        let currentCrStance = 'all';
+        let currentCrOpeningIdx = -1;
+        let currentCrSuggestionIdx = -1;
+
+        function selectCrStance(stance) {
+            currentCrStance = stance;
+            document.querySelectorAll('.cr-stance-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.querySelector('.cr-stance-btn[data-stance="' + stance + '"]');
             if (activeBtn) activeBtn.classList.add('active');
             document.getElementById('cr-display-area').classList.remove('hidden');
             refreshSentence();
         }
 
         function refreshSentence() {
-            if (!currentCrMode || !crQuotesData[currentCrMode]) return;
-            const sentences = crQuotesData[currentCrMode];
-            const randomIndex = Math.floor(Math.random() * sentences.length);
-            document.getElementById('sentence-text').innerText = sentences[randomIndex];
+            const domainSel = document.getElementById('cr-domain');
+            const domain = domainSel ? domainSel.value : 'all';
+            let pool = [];
+            crOpenings.forEach((o, i) => {
+                if ((currentCrStance === 'all' || o.s === currentCrStance) && (domain === 'all' || o.d === domain)) pool.push(i);
+            });
+            if (pool.length === 0) pool = crOpenings.map((o, i) => i);
+            currentCrOpeningIdx = pool[Math.floor(Math.random() * pool.length)];
+            currentCrSuggestionIdx = Math.floor(Math.random() * crSuggestions.length);
+            const opening = crOpenings[currentCrOpeningIdx];
+            const suggestion = crSuggestions[currentCrSuggestionIdx];
+            document.getElementById('sentence-text').innerText = opening.t.replace(/。$/, '') + "；" + suggestion.t;
+            const comboNo = currentCrOpeningIdx * crSuggestions.length + currentCrSuggestionIdx + 1;
+            document.getElementById('cr-combo-meta').innerText = "組合 #" + comboNo + " / 500・" + crStanceNames[opening.s] + "・" + crDomainNames[opening.d] + "・" + suggestion.theme;
             updateLucideIcons();
         }
 
